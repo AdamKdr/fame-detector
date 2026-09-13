@@ -1,0 +1,4 @@
+# Fast, staged-only checks: fix what can be fixed, block what must not be
+# committed. Keep this under a couple of seconds or people start using
+# --no-verify, which defeats the whole point.
+npx lint-staged

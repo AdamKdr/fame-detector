@@ -1,0 +1,319 @@
+{
+  "id": "1fc43317-7240-4fdb-b9cb-50aee64206e0",
+  "name": "Fame Detector",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fame-detector",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-620, 300],
+      "webhookId": "fame-detector"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Accepts either { name: \"Ada Lovelace\" }\n// or { firstName: \"Ada\", lastName: \"Lovelace\" }.\nconst body = $input.first().json.body ?? $input.first().json;\n\nlet firstName = typeof body.firstName === \"string\" ? body.firstName.trim() : \"\";\nlet lastName = typeof body.lastName === \"string\" ? body.lastName.trim() : \"\";\n\nif ((!firstName || !lastName) && body.name) {\n  const parts = String(body.name).trim().split(/\\s+/);\n  firstName = parts[0] || \"\";\n  lastName = parts.slice(1).join(\" \");\n}\n\nif (!firstName || !lastName) {\n  throw new Error(\"Provide either { name } or { firstName, lastName }.\");\n}\n\nreturn [\n  {\n    json: {\n      firstName,\n      lastName,\n      fullName: `${firstName} ${lastName}`\n    }\n  }\n];\n"
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000002",
+      "name": "Parse Name",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/analyze",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { firstName: $json.firstName, lastName: $json.lastName } }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000003",
+      "name": "Analyze Person",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-180, 300],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-is-famous",
+              "leftValue": "={{ $json.decision.isFamous }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000004",
+      "name": "Is Famous?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [60, 300]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-verdict",
+              "name": "verdict",
+              "value": "FAMOUS",
+              "type": "string"
+            },
+            {
+              "id": "set-message",
+              "name": "message",
+              "value": "={{ $json.person.canonicalName }} scored {{ $json.fame.score }}/100 ({{ $json.fame.classification }})",
+              "type": "string"
+            },
+            {
+              "id": "set-review",
+              "name": "needsReview",
+              "value": "={{ $json.decision.needsReview }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000005",
+      "name": "Build Famous Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [320, 200]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-verdict",
+              "name": "verdict",
+              "value": "={{ $json.status === \"ambiguous\" || $json.status === \"not_found\" ? $json.status.toUpperCase() : \"NOT_FAMOUS\" }}",
+              "type": "string"
+            },
+            {
+              "id": "set-message",
+              "name": "message",
+              "value": "={{ $json.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "set-review",
+              "name": "needsReview",
+              "value": "={{ $json.status === \"ambiguous\" }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000006",
+      "name": "Build Pass Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [320, 420]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-verdict",
+              "name": "verdict",
+              "value": "ERROR",
+              "type": "string"
+            },
+            {
+              "id": "set-message",
+              "name": "message",
+              "value": "={{ $json.error || \"The Fame Detector API could not be reached.\" }}",
+              "type": "string"
+            },
+            {
+              "id": "set-input",
+              "name": "requestedName",
+              "value": "={{ $('Parse Name').first().json.fullName }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000007",
+      "name": "API Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [320, 620]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "aaaaaaaa-0000-4000-8000-000000000008",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [580, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Name": {
+      "main": [
+        [
+          {
+            "node": "Analyze Person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Person": {
+      "main": [
+        [
+          {
+            "node": "Is Famous?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "API Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Famous?": {
+      "main": [
+        [
+          {
+            "node": "Build Famous Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Pass Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Famous Alert": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Pass Result": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API Error": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "tags": [
+    {
+      "name": "fame-detector"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A push to a PR branch cancels the run already in flight for that branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, format, test, secrets
+    runs-on: ubuntu-latest
+
+    strategy:
+      # Do not cancel the other Node version when one fails: knowing whether
+      # a failure is version-specific is worth the extra minutes.
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Test
+        run: npm test
+
+      - name: Scan for secrets
+        run: npm run check:secrets
+
+  # The n8n workflow is a shipped artefact, not documentation. If its JSON
+  # is malformed or a connection points at a node that no longer exists, the
+  # import fails at the last possible moment - inside someone's n8n editor.
+  workflow:
+    name: Validate n8n workflow
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate the workflow graph
+        run: npm run check:workflow

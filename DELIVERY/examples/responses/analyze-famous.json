@@ -1,0 +1,226 @@
+{
+  "status": "famous",
+  "input": {
+    "firstName": "Dwayne",
+    "lastName": "Johnson",
+    "fullName": "Dwayne Johnson"
+  },
+  "person": {
+    "name": "Dwayne Johnson",
+    "canonicalName": "Dwayne Johnson",
+    "wikidataId": "Q10738",
+    "aliases": [],
+    "profession": [
+      "professional wrestler",
+      "film actor",
+      "film producer",
+      "executive producer",
+      "American football player",
+      "television actor",
+      "voice actor",
+      "businessperson",
+      "Canadian football player",
+      "actor"
+    ],
+    "description": "American actor and professional wrestler (born 1972)",
+    "confidence": 0.85
+  },
+  "social": {
+    "twitter": {
+      "username": "TheRock",
+      "confidence": 1,
+      "source": "wikidata",
+      "sources": ["wikidata", "search"],
+      "followers": 16034072,
+      "verified": true
+    },
+    "instagram": {
+      "username": "therock",
+      "confidence": 1,
+      "source": "wikidata",
+      "sources": ["wikidata", "search"],
+      "followers": 381670189,
+      "verified": true
+    },
+    "tiktok": {
+      "username": "therock",
+      "confidence": 0.95,
+      "source": "wikidata",
+      "sources": ["wikidata"],
+      "followers": 79772548,
+      "verified": true,
+      "likes": 684887235
+    },
+    "youtube": {
+      "username": "therock",
+      "confidence": 0.95,
+      "source": "wikidata",
+      "sources": ["wikidata"],
+      "channelId": "UCBdw4dLCLLHmTgAOnW4V0hQ",
+      "subscribers": 7130000
+    }
+  },
+  "socialScore": 34,
+  "socialDiagnostics": {
+    "wallPagesRejected": 0,
+    "unknown": 1,
+    "failed": 0,
+    "blockedPlatforms": [],
+    "wikidata": {
+      "id": "Q10738",
+      "requested": true,
+      "platforms": ["instagram", "tiktok", "twitter", "youtube"],
+      "deceased": false
+    }
+  },
+  "fame": {
+    "score": 98,
+    "classification": "global_fame",
+    "coverage": 1,
+    "reliable": true,
+    "breakdown": {
+      "wikipediaPresence": {
+        "points": 3,
+        "max": 3
+      },
+      "wikipediaPageviews": {
+        "points": 16,
+        "max": 17
+      },
+      "newsCoverage": {
+        "points": 10,
+        "max": 15
+      },
+      "searchPresence": {
+        "points": 10,
+        "max": 10
+      },
+      "knowledgeGraph": {
+        "points": 5,
+        "max": 5
+      },
+      "wikidataNotability": {
+        "points": 5,
+        "max": 5
+      },
+      "identityConfidence": {
+        "points": 9,
+        "max": 10
+      },
+      "socialPresence": {
+        "points": 34,
+        "max": 35
+      }
+    },
+    "degradedSources": [],
+    "lanes": {
+      "media": 89,
+      "social": 97
+    }
+  },
+  "decision": {
+    "isFamous": true,
+    "threshold": 60,
+    "action": "FLAG",
+    "needsReview": false
+  },
+  "evidence": {
+    "wikipedia": {
+      "available": true,
+      "exists": true,
+      "topResults": [
+        {
+          "title": "Dwayne Johnson"
+        },
+        {
+          "title": "Dwayne Johnson filmography"
+        },
+        {
+          "title": "Ava (wrestler)"
+        }
+      ]
+    },
+    "pageviews": {
+      "available": true,
+      "totalViews": 4280481,
+      "months": 12
+    },
+    "wikidata": {
+      "available": true,
+      "humanCandidates": 5,
+      "top": [
+        {
+          "id": "Q10738",
+          "label": "Dwayne Johnson",
+          "description": "American actor and professional wrestler (born 1972)",
+          "languageEditions": 112
+        },
+        {
+          "id": "Q100843107",
+          "label": "Dwayne Johnson",
+          "description": "American basketball player (born 1962)",
+          "languageEditions": 0
+        },
+        {
+          "id": "Q100843101",
+          "label": "Dwayne Johnson",
+          "description": "college basketball player (2005–2008) North Carolina-Greensboro",
+          "languageEditions": 0
+        }
+      ]
+    },
+    "search": {
+      "available": true,
+      "hasKnowledgeGraph": true,
+      "totalResults": 10700000
+    },
+    "news": {
+      "available": true,
+      "totalArticles": 98,
+      "windowDays": 30,
+      "capped": false,
+      "topHeadlines": [
+        {
+          "title": "Moana Is Officially Returning In 1 Week After $315M Disappointment",
+          "source": "Screen Rant"
+        },
+        {
+          "title": "‘Moana’ Sets Digital, Blu-ray DVD Release Dates",
+          "source": "Variety"
+        },
+        {
+          "title": "Gal Gadot Calls Out DC Studios Over Henry Cavill’s Treatment and Says She Was Told WONDER WOMAN 3 Was Happening",
+          "source": "GeekTyrant"
+        }
+      ]
+    },
+    "social": {
+      "profiles": {
+        "available": true,
+        "analyzerUsed": true,
+        "platforms": {
+          "twitter": "TheRock",
+          "instagram": "therock",
+          "tiktok": "therock",
+          "youtube": null
+        }
+      },
+      "metrics": {
+        "available": true,
+        "measured": ["twitter", "instagram", "tiktok", "youtube"]
+      },
+      "score": {
+        "available": true,
+        "points": 34,
+        "max": 35
+      }
+    },
+    "degradedSources": []
+  },
+  "meta": {
+    "resolution": "deterministic",
+    "publicPresenceScore": 110,
+    "durationMs": 35012
+  },
+  "reason": "Several Wikidata people share this name; picked the dominant one (112 language editions vs 0)."
+}

@@ -1,0 +1,47 @@
+{
+  "name": "fame-detector",
+  "version": "1.0.0",
+  "description": "Detects whether a person is publicly famous, combining Wikidata, Wikipedia, Google/SerpAPI and NewsAPI signals behind a simple HTTP API consumed by n8n.",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "node --watch api/server.js",
+    "n8n": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-n8n.ps1",
+    "start:all": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-all.ps1",
+    "start:all:dry": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-all.ps1 -DryRun",
+    "n8n:publish": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-workflow.ps1 publish",
+    "n8n:unpublish": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-workflow.ps1 unpublish",
+    "test": "node --test --require ./tests/setup.js \"tests/**/*.test.js\"",
+    "test:watch": "node --test --watch --require ./tests/setup.js \"tests/**/*.test.js\"",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:secrets": "node scripts/check-secrets.js",
+    "check:workflow": "node scripts/validate-workflow.js",
+    "verify": "npm run lint && npm run format:check && npm test && npm run check:secrets && npm run check:workflow",
+    "benchmark": "node scripts/benchmark.js",
+    "smoke": "node scripts/smoke.js",
+    "check:news": "node tests/testNews.js",
+    "check:ollama": "node tests/testOllama.js",
+    "check:entity": "node tests/testEntity.js",
+    "prepare": "husky || true"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "axios": "^1.20.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-n": "^18.3.0",
+    "globals": "^17.11.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "nock": "^14.0.17",
+    "prettier": "^3.9.6"
+  }
+}

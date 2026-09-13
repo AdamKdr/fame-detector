@@ -1,0 +1,164 @@
+{
+  "status": "famous",
+  "input": {
+    "firstName": "Achraf",
+    "lastName": "Sabiri",
+    "fullName": "Achraf Sabiri"
+  },
+  "person": {
+    "name": "Achraf Sabiri",
+    "canonicalName": "Achraf Sabiri",
+    "wikidataId": null,
+    "aliases": [],
+    "profession": [],
+    "description": "",
+    "confidence": 0.7
+  },
+  "social": {
+    "youtube": {
+      "username": "achrafsabiri7364",
+      "confidence": 0.65,
+      "source": "search",
+      "sources": ["search"],
+      "subscribers": 291000
+    },
+    "instagram": {
+      "username": "achrafsabiri",
+      "confidence": 0.65,
+      "source": "search",
+      "sources": ["search"],
+      "followers": 458141,
+      "verified": true
+    }
+  },
+  "socialScore": 26,
+  "socialDiagnostics": {
+    "wallPagesRejected": 0,
+    "unknown": 3,
+    "failed": 0,
+    "blockedPlatforms": ["youtube"],
+    "wikidata": {
+      "id": null,
+      "requested": false,
+      "platforms": [],
+      "deceased": false
+    }
+  },
+  "fame": {
+    "score": 77,
+    "classification": "highly_famous",
+    "coverage": 0.83,
+    "reliable": true,
+    "breakdown": {
+      "wikipediaPresence": {
+        "points": 0,
+        "max": 3
+      },
+      "wikipediaPageviews": {
+        "points": 0,
+        "max": 17,
+        "excluded": true
+      },
+      "newsCoverage": {
+        "points": 0,
+        "max": 15
+      },
+      "searchPresence": {
+        "points": 9,
+        "max": 10
+      },
+      "knowledgeGraph": {
+        "points": 0,
+        "max": 5
+      },
+      "wikidataNotability": {
+        "points": 0,
+        "max": 5
+      },
+      "identityConfidence": {
+        "points": 7,
+        "max": 10
+      },
+      "socialPresence": {
+        "points": 26,
+        "max": 35
+      }
+    },
+    "degradedSources": ["wikipediaPageviews"],
+    "lanes": {
+      "media": 33,
+      "social": 74
+    }
+  },
+  "decision": {
+    "isFamous": true,
+    "threshold": 60,
+    "action": "FLAG",
+    "needsReview": false
+  },
+  "evidence": {
+    "wikipedia": {
+      "available": true,
+      "exists": false,
+      "topResults": [
+        {
+          "title": "2022 FIFA World Cup knockout stage"
+        },
+        {
+          "title": "Kings League"
+        },
+        {
+          "title": "2022 FIFA World Cup Group F"
+        }
+      ]
+    },
+    "pageviews": {
+      "available": false,
+      "totalViews": 0,
+      "months": null
+    },
+    "wikidata": {
+      "available": true,
+      "humanCandidates": 0,
+      "top": []
+    },
+    "search": {
+      "available": true,
+      "hasKnowledgeGraph": false,
+      "totalResults": 141000
+    },
+    "news": {
+      "available": true,
+      "totalArticles": 0,
+      "windowDays": 30,
+      "capped": false,
+      "topHeadlines": []
+    },
+    "social": {
+      "profiles": {
+        "available": true,
+        "analyzerUsed": true,
+        "platforms": {
+          "youtube": "achrafsabiri7364",
+          "instagram": "achrafsabiri"
+        }
+      },
+      "metrics": {
+        "available": true,
+        "measured": ["youtube", "instagram"]
+      },
+      "score": {
+        "available": true,
+        "points": 26,
+        "max": 35
+      }
+    },
+    "degradedSources": ["pageviews"]
+  },
+  "meta": {
+    "resolution": "social",
+    "publicPresenceScore": 0,
+    "durationMs": 2658
+  },
+  "reason": "No encyclopedic record (no Wikidata person, Wikipedia article or Knowledge Graph entry), but a measurable social media presence was found for this name."
+}

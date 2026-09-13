@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fame Detector — public-figure check</title>
+    <meta
+      name="description"
+      content="Internal tool: resolves a name against Wikidata, Wikipedia, web search and news coverage, then scores public prominence out of 100."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="ram-logo.png" />
+  </head>
+  <body>
+    <header class="appbar">
+      <a class="brand" href="ram-logo.png" aria-label="Royal Air Maroc">
+        <img
+          class="brand-img"
+          src="ram-logo.png"
+          alt="Royal Air Maroc — #DreamAfrica #MeetMorocco"
+          width="200"
+          height="211"
+        />
+      </a>
+
+      <div class="appbar-right">
+        <span class="conn" id="conn">
+          <i class="dot" aria-hidden="true"></i>
+          <span id="conn-text">checking services…</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <form class="search" id="search" autocomplete="off" novalidate>
+        <label class="sr-only" for="name">Full name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Enter a full name — e.g. Taylor Swift"
+          spellcheck="false"
+          aria-describedby="name-hint"
+        />
+        <button type="submit" class="btn-primary" id="go">
+          <span class="go-label">Run check</span>
+          <span class="go-busy" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div class="toolbar-row">
+        <p class="hint" id="name-hint">
+          First and last name required. Aliases resolve too — try “The Rock”.
+        </p>
+
+        <div class="toolbar-controls">
+          <span class="toolbar-label">Samples</span>
+          <div class="samples" id="chips">
+            <button type="button" class="sample" data-name="Taylor Swift">
+              Taylor Swift
+            </button>
+            <button type="button" class="sample" data-name="The Rock">
+              The Rock
+            </button>
+            <button type="button" class="sample" data-name="Ada Lovelace">
+              Ada Lovelace
+            </button>
+            <button type="button" class="sample" data-name="Cristiano Ronaldo">
+              Cristiano Ronaldo
+            </button>
+            <button type="button" class="sample" data-name="Adam Koudri">
+              Private individual
+            </button>
+          </div>
+
+          <div
+            class="segmented"
+            role="radiogroup"
+            aria-label="Routing"
+            id="route"
+          >
+            <button
+              type="button"
+              class="seg is-active"
+              data-via="n8n"
+              role="radio"
+              aria-checked="true"
+            >
+              n8n workflow
+            </button>
+            <button
+              type="button"
+              class="seg"
+              data-via="api"
+              role="radio"
+              aria-checked="false"
+            >
+              Direct API
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="layout">
+      <div class="col-main">
+        <section id="result" aria-live="polite" aria-busy="false"></section>
+      </div>
+      <aside class="col-side" id="aside"></aside>
+    </main>
+
+    <footer class="statusbar">
+      <span>
+        Sources: Wikidata · Wikipedia pageviews · web search · news coverage
+      </span>
+      <span class="statusbar-right">
+        <kbd>/</kbd><span class="statusbar-sep">focus</span>
+        <span id="foot-meta"></span>
+      </span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

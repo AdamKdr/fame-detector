@@ -1,0 +1,25 @@
+# Normalize line endings to LF in the repository, regardless of who clones it
+* text=auto eol=lf
+
+# Never rewrite binary bytes — a PDF with rewritten bytes is a corrupt PDF
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+*.mp4 binary
+*.mov binary
+*.pptx binary
+*.docx binary
+*.xlsx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.zip binary
+*.gz binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary

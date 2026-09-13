@@ -1,0 +1,37 @@
+{
+  "status": "not_found",
+  "input": {
+    "firstName": "Mildred",
+    "lastName": "Thistlewaite",
+    "fullName": "Mildred Thistlewaite"
+  },
+  "person": null,
+  "social": null,
+  "socialScore": null,
+  "socialDiagnostics": null,
+  "fame": {
+    "score": 0,
+    "classification": "unknown",
+    "coverage": 0,
+    "reliable": false,
+    "breakdown": {},
+    "degradedSources": [],
+    "lanes": {
+      "media": 0,
+      "social": null
+    }
+  },
+  "decision": {
+    "isFamous": false,
+    "threshold": 60,
+    "action": "PASS",
+    "needsReview": false
+  },
+  "evidence": null,
+  "meta": {
+    "resolution": "gate",
+    "publicPresenceScore": 0,
+    "durationMs": 3741
+  },
+  "reason": "No strong evidence that this name belongs to a publicly documented person."
+}

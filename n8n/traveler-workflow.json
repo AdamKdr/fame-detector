@@ -1,0 +1,205 @@
+{
+  "id": "2a1827a4-32a9-469f-98b7-fc44ca898b8f",
+  "name": "Traveler Batch Check",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "traveler-check",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "bbbbbbbb-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-620, 300],
+      "webhookId": "traveler-check"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Accepts a single traveler or a batch:\n//   { \"travelers\": [\"A B\", { \"firstName\": \"A\", \"lastName\": \"B\" }] }\n//   { \"names\": [\"A B\"] }\n//   [\"A B\", \"C D\"]\n//   { \"name\": \"A B\" }  (single, convenience)\nconst body = $input.first().json.body ?? $input.first().json;\n\nlet list;\n\nif (Array.isArray(body)) {\n  list = body;\n} else if (body.travelers || body.names || body.people) {\n  list = body.travelers || body.names || body.people;\n} else if (body.name || (body.firstName && body.lastName)) {\n  list = [body.name ?? body];\n}\n\nif (!Array.isArray(list) || list.length === 0) {\n  throw new Error('Provide { \"travelers\": [\"Full Name\", ...] } or a single { \"name\": \"Full Name\" }.');\n}\n\nif (list.length > 25) {\n  throw new Error(`Batch too large: ${list.length} travelers, maximum is 25.`);\n}\n\nreturn [{ json: { travelers: list } }];\n"
+      },
+      "id": "bbbbbbbb-0000-4000-8000-000000000002",
+      "name": "Parse Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-400, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/analyze/batch",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { travelers: $json.travelers } }}",
+        "options": {
+          "timeout": 900000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "bbbbbbbb-0000-4000-8000-000000000003",
+      "name": "Analyze Batch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-180, 300],
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-message",
+              "name": "message",
+              "value": "={{ $json.summary.analyzed }} traveler(s) analyzed: {{ $json.summary.famous }} famous, {{ $json.summary.notFamous }} not famous, {{ $json.summary.ambiguous }} ambiguous, {{ $json.summary.notFound }} not found, {{ $json.summary.errors }} error(s)",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "bbbbbbbb-0000-4000-8000-000000000004",
+      "name": "Build Batch Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [80, 200]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-verdict",
+              "name": "verdict",
+              "value": "ERROR",
+              "type": "string"
+            },
+            {
+              "id": "set-message",
+              "name": "message",
+              "value": "={{ $json.error || $json.message || \"The Fame Detector API could not be reached.\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bbbbbbbb-0000-4000-8000-000000000005",
+      "name": "API Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [80, 460]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "bbbbbbbb-0000-4000-8000-000000000006",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [340, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Batch": {
+      "main": [
+        [
+          {
+            "node": "Analyze Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Batch": {
+      "main": [
+        [
+          {
+            "node": "Build Batch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "API Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Batch Summary": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API Error": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "tags": [
+    {
+      "name": "fame-detector"
+    }
+  ]
+}

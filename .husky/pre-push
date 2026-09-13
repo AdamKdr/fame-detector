@@ -1,0 +1,5 @@
+# The full suite runs here rather than pre-commit: it is thorough enough to
+# be annoying on every commit, but it still catches a regression before it
+# reaches CI and costs everyone else a review cycle.
+npm test
+npm run check:secrets

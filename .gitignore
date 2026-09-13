@@ -1,0 +1,6 @@
+node_modules/
+.env
+coverage/
+result.json
+server.log
+n8n.log
